@@ -33,7 +33,7 @@ jobs:
 
       - name: Build and push ARM64
         run: |
-          IMAGE=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/gigaedge:latest \
+          IMAGE=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/gigaedge:headless-audio \
           PLATFORMS=linux/arm64 \
           PUSH=1 \
           bun run multiarch
