@@ -62,22 +62,31 @@ export default function Overview({ status, config, onStatus, notify }: OverviewP
     <div className="page-stack">
       <section className="hero-panel">
         <div>
-          <span className="section-label">Локальный голосовой контур</span>
-          <h1>Дом слушает. Локально.</h1>
-          <p>Скажите «Гига Ёж» и команду. Распознавание, модель и синтез речи выполняются на этом устройстве.</p>
+          <span className="section-label">{config.headless ? "Headless-сервер" : "Локальный голосовой контур"}</span>
+          <h1>{config.headless ? "Сервер спутниковых нод" : "Дом слушает. Локально."}</h1>
+          <p>{config.headless
+            ? "Локальный микрофон и динамик Raspberry Pi не используются. Сервер обслуживает подключаемые голосовые ноды."
+            : "Скажите «Гига Ёж» и команду. Распознавание, модель и синтез речи выполняются на этом устройстве."}</p>
         </div>
         <div className="hero-actions">
-          <StatusTag state={status.state} />
-          <div className="button-row">
-            {!active ? (
-              <Button label="Запустить" icon="pi pi-play" onClick={() => void action("start")} loading={busy === "start"} disabled={!config.configured || busy !== null} />
-            ) : (
-              <Button label="Остановить" icon="pi pi-stop" severity="danger" outlined onClick={() => void action("stop")} loading={busy === "stop"} disabled={busy !== null} />
-            )}
-            <Button label="Перезапустить" icon="pi pi-refresh" severity="secondary" outlined onClick={() => void action("restart")} loading={busy === "restart"} disabled={!config.configured || busy !== null} />
-          </div>
+          {config.headless ? (
+            <StatusTag state="stopped" />
+          ) : (
+            <>
+              <StatusTag state={status.state} />
+              <div className="button-row">
+                {!active ? (
+                  <Button label="Запустить" icon="pi pi-play" onClick={() => void action("start")} loading={busy === "start"} disabled={!config.configured || busy !== null} />
+                ) : (
+                  <Button label="Остановить" icon="pi pi-stop" severity="danger" outlined onClick={() => void action("stop")} loading={busy === "stop"} disabled={busy !== null} />
+                )}
+                <Button label="Перезапустить" icon="pi pi-refresh" severity="secondary" outlined onClick={() => void action("restart")} loading={busy === "restart"} disabled={!config.configured || busy !== null} />
+              </div>
+            </>
+          )}
         </div>
       </section>
+      {config.headless && <Message severity="info" text="Headless-режим: локальный голосовой запуск отключён. Управление подключением устройств находится в разделе «Ноды»." />}
 
       {!config.configured && <Message severity="info" text="Текстовая проверка модели доступна сразу. Для голосового ассистента выберите аудиоустройства и подключите Home Assistant в настройках." />}
       {status.lastError && <Message severity="error" text={status.lastError} />}
