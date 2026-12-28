@@ -392,7 +392,7 @@ const server = Bun.serve({
 
 await satelliteService.start().catch((error: unknown) => logs.add("error", "satellite", `Запуск пула workers: ${errorMessage(error)}`));
 
-if (config.get().autoStart && config.configured()) {
+if (process.env.GIGAEDGE_HEADLESS !== "1" && config.get().autoStart && config.configured()) {
   void assistant.start().catch((error: unknown) => logs.add("error", "server", `Автозапуск: ${errorMessage(error)}`));
 }
 
