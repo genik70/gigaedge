@@ -194,6 +194,7 @@ export class ConfigStore {
       captureDevice: this.value.captureDevice,
       autoStart: this.value.autoStart,
       configured: this.configured(),
+      headless: process.env.GIGAEDGE_HEADLESS === "1",
       satellite: { ...this.value.satellite },
       tlsFingerprint: (process.env.GIGAEDGE_TLS_FINGERPRINT ?? "").replace(/^SHA256\s+Fingerprint=/i, "").replace(/:/g, "").toUpperCase(),
     };
