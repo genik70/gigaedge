@@ -45,6 +45,9 @@ export class AssistantManager {
   }
 
   async start(): Promise<void> {
+    if (process.env.GIGAEDGE_HEADLESS === "1") {
+      throw new Error("Локальный голосовой ассистент отключён в headless-режиме; используйте satellite nodes");
+    }
     if (this.child) return;
     const config = this.options.config.get();
     if (!this.options.config.configured()) {
