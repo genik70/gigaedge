@@ -48,6 +48,7 @@ export interface PublicAppConfig {
   captureDevice: string;
   autoStart: boolean;
   configured: boolean;
+  headless: boolean;
   satellite: SatelliteSettings;
   tlsFingerprint: string;
 }
